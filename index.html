@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>AMANI GAMES - Catalogue Android</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#101010;color:#fff;font-family:Arial,sans-serif}
+header{height:75px;background:#191919;border-bottom:1px solid #333;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:10}
+.logo{font-size:25px;font-weight:900}.logo span{color:#e52532}
+.menu-btn{background:none;color:white;font-size:28px;padding:5px}
+nav{display:none;position:absolute;right:15px;top:65px;background:#222;border:1px solid #444;border-radius:10px;width:220px;padding:10px}
+nav a{display:block;padding:13px;border-bottom:1px solid #333;text-decoration:none;color:white}
+.container{width:92%;max-width:1100px;margin:auto}
+.hero{margin:25px 0;padding:30px 20px;background:linear-gradient(135deg,#5c1018,#171717);border:1px solid #70202a;border-radius:17px}
+.hero h1{font-size:30px;margin-bottom:13px}.hero h1 span{color:#ff4853}
+.hero p{color:#ddd;line-height:1.6;margin-bottom:20px}
+.search{display:flex;gap:8px}
+input{width:100%;min-width:0;background:#222;color:white;border:1px solid #555;padding:14px;border-radius:8px;font-size:15px}
+button,.btn{background:#e52532;color:white;border:0;border-radius:8px;padding:12px 15px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
+.section{margin:35px 0}
+.heading{font-size:22px;border-left:5px solid #e52532;padding-left:12px;margin-bottom:18px}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.category{background:#1d1d1d;border:1px solid #333;border-radius:10px;padding:13px 5px;text-align:center;cursor:pointer;color:white}
+.category.active{border-color:#e52532;background:#36191c}
+.category span{display:block;font-size:24px;margin-bottom:6px}
+.category strong{font-size:12px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:17px}
+.toolbar button{background:#292929;border:1px solid #444}
+.toolbar button.active{background:#e52532;border-color:#e52532}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:#1b1b1b;border:1px solid #333;border-radius:12px;padding:11px;min-width:0}
+.app-icon{height:110px;border-radius:9px;background:linear-gradient(135deg,#54131b,#292929);display:flex;align-items:center;justify-content:center;font-size:45px;margin-bottom:10px;overflow:hidden}
+.app-icon img{width:100%;height:100%;object-fit:cover}
+.card h3{font-size:15px;margin-bottom:6px}
+.card p{font-size:12px;color:#aaa;margin-bottom:11px}
+.card-actions{display:flex;gap:6px}
+.card-actions button{flex:1;padding:10px 4px;font-size:12px}
+.heart{background:#303030!important;font-size:17px!important;flex:0 0 39px!important}
+.heart.saved{color:#ff4652;background:#45151b!important}
+.tag{display:inline-block;background:#3a191d;color:#ff6870;font-size:10px;padding:5px 7px;border-radius:5px;margin-bottom:7px}
+.empty{background:#1b1b1b;border-radius:12px;padding:25px;text-align:center;color:#bbb;line-height:1.7}
+.detail{display:none;margin:25px 0}
+.back{background:#292929;border:1px solid #444;margin-bottom:20px}
+.cover{height:210px;background:linear-gradient(135deg,#57121a,#191919);border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:85px;margin-bottom:20px;overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover}
+.detail h1{font-size:29px;margin-bottom:10px}
+.detail-cat{color:#ff5661;margin-bottom:20px}
+.info{background:#1b1b1b;border:1px solid #333;border-radius:13px;padding:20px;margin:17px 0}
+.info h2{border-left:5px solid #e52532;padding-left:12px;font-size:20px;margin-bottom:15px}
+.info p{color:#ccc;line-height:1.8}
+footer{text-align:center;color:#888;border-top:1px solid #333;padding:30px 12px;margin-top:40px;font-size:13px;line-height:1.8}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}.categories{grid-template-columns:repeat(6,1fr)}.hero{padding:50px}.hero h1{font-size:42px}.cover{height:300px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">AMANI <span>GAMES</span></div>
+ <button class="menu-btn" onclick="toggleMenu()">☰</button>
+ <nav id="menu">
+  <a href="#" onclick="home()">Accueil</a>
+  <a href="#categories" onclick="closeMenu()">Catégories</a>
+  <a href="#catalogue" onclick="closeMenu()">Catalogue</a>
+  <a href="#" onclick="showFavorites()">❤️ Mes favoris</a>
+  <a href="https://play.google.com/store" target="_blank">Google Play ↗</a>
+ </nav>
+</header>
+
+<main class="container">
+<section id="homePage">
+
+ <div class="hero">
+  <h1>Bienvenue sur <span>AMANI GAMES</span></h1>
+  <p>Découvre des jeux et applications Android. Recherche tes favoris et consulte leurs fiches officielles.</p>
+  <div class="search">
+   <input id="search" placeholder="Rechercher un jeu ou une application..." oninput="render()">
+   <button onclick="render()">OK</button>
+  </div>
+  <br>
+  <a class="btn" href="https://play.google.com/store" target="_blank">Explorer Google Play ↗</a>
+ </div>
+
+ <section class="section" id="categories">
+  <h2 class="heading">Catégories</h2>
+  <div class="categories" id="categoriesList"></div>
+ </section>
+
+ <section class="section" id="catalogue">
+  <h2 class="heading" id="catalogTitle">Jeux et applications</h2>
+  <div class="toolbar">
+   <button id="allBtn" class="active" onclick="setMode('all')">Tout</button>
+   <button id="gamesBtn" onclick="setMode('games')">🎮 Jeux</button>
+   <button id="appsBtn" onclick="setMode('apps')">📱 Applications</button>
+   <button id="favBtn" onclick="showFavorites()">❤️ Favoris</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none">
+   Aucun résultat dans notre catalogue.<br>
+   Recherche ce contenu directement sur Google Play.
+   <br><br>
+   <a class="btn" id="searchPlay" target="_blank">Chercher sur Google Play ↗</a>
+  </div>
+ </section>
+</section>
+
+<section class="detail" id="detailPage">
+ <button class="back" onclick="home()">← Retour au catalogue</button>
+ <div class="cover" id="detailEmoji">🎮</div>
+ <h1 id="detailName"></h1>
+ <div class="detail-cat" id="detailCat"></div>
+ <div class="info">
+  <h2>Présentation</h2>
+  <p id="detailDesc"></p>
+ </div>
+ <div class="info">
+  <h2>Informations</h2>
+  <p id="detailInfo"></p>
+ </div>
+ <div class="info">
+  <h2>Page officielle</h2>
+  <p>Consulte la fiche officielle pour connaître la version, la taille, les avis, la compatibilité et la disponibilité dans ton pays.</p>
+  <br>
+  <a class="btn" id="detailLink" target="_blank" rel="noopener">Voir sur Google Play ↗</a>
+  <p style="font-size:12px;margin-top:15px">Le téléchargement est effectué auprès de la source officielle.</p>
+ </div>
+</section>
+</main>
+
+<footer>
+ <strong>AMANI <span style="color:#e52532">GAMES</span></strong>
+ <p>Ton univers de jeux et applications Android.</p>
+ <p>© 2026 AMANI GAMES</p>
+</footer>
+
+<script>
+const categories=[
+ ["Tous","🔥"],["Action","⚔️"],["Football","⚽"],
+ ["Course","🏎️"],["Aventure","🗺️"],["Simulation","🏙️"],
+ ["Stratégie","🧠"],["Puzzle","🧩"],["Réseaux sociaux","📱"],
+ ["Photo et vidéo","🎬"],["Musique","🎵"],["Utilitaires","🛠️"],
+ ["Créativité","🎨"]
+];
+
+/* Les identifiants ci-dessous permettent d'ouvrir
+   directement certaines fiches officielles Google Play.
+   Si un identifiant n'est pas renseigné, une recherche
+   Google Play est utilisée à la place. */
+
+const items=[
+ {name:"PUBG MOBILE",cat:"Action",emoji:"🎯",type:"Jeu",id:"com.tencent.ig",desc:"Jeu de bataille multijoueur et de survie."},
+ {name:"Free Fire",cat:"Action",emoji:"🔥",type:"Jeu",id:"com.dts.freefireth",desc:"Jeu d'action et de survie sur mobile."},
+ {name:"Call of Duty Mobile",cat:"Action",emoji:"🎮",type:"Jeu",id:"com.activision.callofduty.shooter",desc:"Jeu de tir et d'action multijoueur."},
+ {name:"Roblox",cat:"Aventure",emoji:"🧱",type:"Jeu",id:"com.roblox.client",desc:"Explore de nombreuses expériences créées par les joueurs."},
+ {name:"Minecraft",cat:"Aventure",emoji:"⛏️",type:"Jeu",id:"com.mojang.minecraftpe",desc:"Explore, construis et crée ton propre univers."},
+ {name:"Subway Surfers",cat:"Aventure",emoji:"🚆",type:"Jeu",id:"com.kiloo.subwaysurf",desc:"Cours et évite les obstacles dans ce jeu sans fin."},
+ {name:"eFootball",cat:"Football",emoji:"⚽",type:"Jeu",id:"jp.konami.pesam",desc:"Découvre une expérience de football sur mobile."},
+ {name:"EA SPORTS FC Mobile",cat:"Football",emoji:"🏆",type:"Jeu",id:"com.ea.gp.fifamobile",desc:"Découvre le football sur mobile."},
+ {name:"Dream League Soccer",cat:"Football",emoji:"🥅",type:"Jeu",id:"com.firsttouchgames.dls7",desc:"Construis ton équipe et joue au football."},
+ {name:"Asphalt Legends",cat:"Course",emoji:"🏎️",type:"Jeu",id:"com.gameloft.android.ANMP.GloftA9HM",desc:"Découvre des courses automobiles spectaculaires."},
+ {name:"Hill Climb Racing",cat:"Course",emoji:"🚙",type:"Jeu",id:"com.fingersoft.hillclimb",desc:"Pilote sur des terrains et relève des défis."},
+ {name:"Royal Match",cat:"Puzzle",emoji:"👑",type:"Jeu",id:"com.dreamgames.royalmatch",desc:"Résous des puzzles et avance dans les niveaux."},
+ {name:"Candy Crush Saga",cat:"Puzzle",emoji:"🍬",type:"Jeu",id:"com.king.candycrushsaga",desc:"Associe des bonbons et relève des défis."},
+ {name:"Clash of Clans",cat:"Stratégie",emoji:"🏰",type:"Jeu",id:"com.supercell.clashofclans",desc:"Construis ton village et développe ta stratégie."},
+ {name:"Clash Royale",cat:"Stratégie",emoji:"🛡️",type:"Jeu",id:"com.supercell.clashroyale",desc:"Affronte des joueurs dans des combats stratégiques."},
+ {name:"Brawl Stars",cat:"Action",emoji:"💥",type:"Jeu",id:"com.supercell.brawlstars",desc:"Participe à des combats rapides en équipe."},
+ {name:"Among Us",cat:"Aventure",emoji:"🚀",type:"Jeu",id:"com.innersloth.spacemafia",desc:"Trouve l'imposteur dans ce jeu multijoueur."},
+ {name:"8 Ball Pool",cat:"Puzzle",emoji:"🎱",type:"Jeu",id:"com.miniclip.eightballpool",desc:"Joue au billard contre d'autres joueurs."},
+ {name:"Genshin Impact",cat:"Aventure",emoji:"🌍",type:"Jeu",id:"com.miHoYo.GenshinImpact",desc:"Explore un vaste univers fantastique."},
+ {name:"WhatsApp",cat:"Réseaux sociaux",emoji:"💬",type:"Application",id:"com.whatsapp",desc:"Envoie des messages et passe des appels."},
+ {name:"TikTok",cat:"Réseaux sociaux",emoji:"🎵",type:"Application",id:"com.zhiliaoapp.musically",desc:"Découvre et partage des vidéos courtes."},
+ {name:"Instagram",cat:"Réseaux sociaux",emoji:"📸",type:"Application",id:"com.instagram.android",desc:"Partage des photos, vidéos et messages."},
+ {name:"Facebook",cat:"Réseaux sociaux",emoji:"🌐",type:"Application",id:"com.facebook.katana",desc:"Reste en contact avec tes proches."},
+ {name:"Snapchat",cat:"Réseaux sociaux",emoji:"👻",type:"Application",id:"com.snapchat.android",desc:"Partage des photos et des messages."},
+ {name:"Telegram",cat:"Réseaux sociaux",emoji:"✈️",type:"Application",id:"org.telegram.messenger",desc:"Envoie des messages et partage des fichiers."},
+ {name:"CapCut",cat:"Photo et vidéo",emoji:"🎬",type:"Application",id:"com.lemon.lvoverseas",desc:"Monte et modifie tes vidéos."},
+ {name:"YouTube",cat:"Photo et vidéo",emoji:"▶️",type:"Application",id:"com.google.android.youtube",desc:"Regarde et partage des vidéos."},
+ {name:"Spotify",cat:"Musique",emoji:"🎧",type:"Application",id:"com.spotify.music",desc:"Écoute de la musique et des podcasts."},
+ {name:"Canva",cat:"Créativité",emoji:"🎨",type:"Application",id:"com.canva.editor",desc:"Crée des affiches et des visuels."},
+ {name:"Google Maps",cat:"Utilitaires",emoji:"🗺️",type:"Application",id:"com.google.android.apps.maps",desc:"Consulte les cartes et les itinéraires."},
+ {name:"Gmail",cat:"Utilitaires",emoji:"✉️",type:"Application",id:"com.google.android.gm",desc:"Consulte et envoie tes e-mails."},
+ {name:"Google Drive",cat:"Utilitaires",emoji:"☁️",type:"Application",id:"com.google.android.apps.docs",desc:"Stocke et organise tes fichiers."},
+ {name:"Pinterest",cat:"Créativité",emoji:"📌",type:"Application",id:"com.pinterest",desc:"Découvre des idées et inspirations."},
+ {name:"Duolingo",cat:"Utilitaires",emoji:"🦉",type:"Application",id:"com.duolingo",desc:"Apprends des langues avec des exercices."},
+ {name:"VLC",cat:"Photo et vidéo",emoji:"▶️",type:"Application",id:"org.videolan.vlc",desc:"Lis différents formats de fichiers audio et vidéo."}
+];
+
+let category="Tous";
+let mode="all";
+let onlyFavorites=false;
+let favorites=[];
+
+try{
+ favorites=JSON.parse(localStorage.getItem("amaniFavorites")||"[]");
+ if(!Array.isArray(favorites))favorites=[];
+}catch(e){favorites=[];}
+
+function playUrl(app){
+ if(app.id){
+  return "https://play.google.com/store/apps/details?id="+encodeURIComponent(app.id)+"&hl=fr&gl=CI";
+ }
+ return "https://play.google.com/store/search?q="+encodeURIComponent(app.name)+"&c=apps&hl=fr&gl=CI";
+}
+
+function buildCategories(){
+ const box=document.getElementById("categoriesList");
+ box.innerHTML="";
+ categories.forEach(([name,emoji])=>{
+  const el=document.createElement("div");
+  el.className="category"+(name===category?" active":"");
+  const icon=document.createElement("span");
+  icon.textContent=emoji;
+  const label=document.createElement("strong");
+  label.textContent=name;
+  el.append(icon,label);
+  el.onclick=()=>{
+   category=name;
+   onlyFavorites=false;
+   buildCategories();
+   render();
+  };
+  box.appendChild(el);
+ });
+}
+
+function saveFavorites(){
+ try{localStorage.setItem("amaniFavorites",JSON.stringify(favorites));}
+ catch(e){alert("Impossible d'enregistrer les favoris sur ce navigateur.");}
+}
+
+function toggleFavorite(id){
+ if(favorites.includes(id))favorites=favorites.filter(x=>x!==id);
+ else favorites.push(id);
+ saveFavorites();
+ render();
+}
+
+function setMode(value){
+ mode=value;
+ onlyFavorites=false;
+ document.querySelectorAll(".toolbar button").forEach(b=>b.classList.remove("active"));
+ document.getElementById(value==="all"?"allBtn":value==="games"?"gamesBtn":"appsBtn").classList.add("active");
+ render();
+}
+
+function showFavorites(){
+ onlyFavorites=true;
+ category="Tous";
+ buildCategories();
+ document.getElementById("homePage").style.display="block";
+ document.getElementById("detailPage").style.display="none";
+ render();
+ document.getElementById("catalogTitle").textContent="Mes favoris ❤️";
+ document.getElementById("catalogue").scrollIntoView({behavior:"smooth"});
+ closeMenu();
+}
+
+function render(){
+ const query=document.getElementById("search").value.toLowerCase().trim();
+ const grid=document.getElementById("grid");
+ grid.innerHTML="";
+
+ const results=items.filter(a=>{
+  return (category==="Tous"||a.cat===category)
+  &&(mode==="all"||(mode==="games"&&a.type==="Jeu")||(mode==="apps"&&a.type==="Application"))
+  &&(!onlyFavorites||favorites.includes(a.name))
+  &&(a.name.toLowerCase().includes(query)||a.cat.toLowerCase().includes(query));
+ });
+
+ document.getElementById("catalogTitle").textContent=
+  onlyFavorites?"Mes favoris ❤️":query?"Résultats de recherche":"Jeux et applications";
+
+ document.getElementById("empty").style.display=results.length?"none":"block";
+ grid.style.display=results.length?"grid":"none";
+ document.getElementById("searchPlay").href=
+  "https://play.google.com/store/search?q="+encodeURIComponent(query||"jeux Android")+"&c=apps";
+
+ results.forEach(a=>{
+  const card=document.createElement("article");
+  card.className="card";
+
+  const icon=document.createElement("div");
+  icon.className="app-icon";
+  icon.textContent=a.emoji;
+
+  const tag=document.createElement("span");
+  tag.className="tag";
+  tag.textContent=a.type;
+
+  const title=document.createElement("h3");
+  title.textContent=a.name;
+
+  const cat=document.createElement("p");
+  cat.textContent=a.cat;
+
+  const actions=document.createElement("div");
+  actions.className="card-actions";
+
+  const detail=document.createElement("button");
+  detail.textContent="Détails";
+  detail.onclick=()=>openDetail(a.name);
+
+  const heart=document.createElement("button");
+  heart.className="heart"+(favorites.includes(a.name)?" saved":"");
+  heart.textContent=favorites.includes(a.name)?"♥":"♡";
+  heart.onclick=()=>toggleFavorite(a.name);
+
+  actions.append(detail,heart);
+  card.append(icon,tag,title,cat,actions);
+  grid.appendChild(card);
+ });
+}
+
+function openDetail(name){
+ const a=items.find(x=>x.name===name);
+ if(!a)return;
+
+ document.getElementById("homePage").style.display="none";
+ document.getElementById("detailPage").style.display="block";
+ document.getElementById("detailEmoji").textContent=a.emoji;
+ document.getElementById("detailName").textContent=a.name;
+ document.getElementById("detailCat").textContent=a.cat+" • "+a.type;
+ document.getElementById("detailDesc").textContent=a.desc;
+ document.getElementById("detailInfo").textContent=
+  "Les informations à jour sur la version, la taille, le développeur et la compatibilité sont disponibles sur la fiche officielle Google Play.";
+ document.getElementById("detailLink").href=playUrl(a);
+ window.scrollTo(0,0);
+}
+
+function home(){
+ document.getElementById("detailPage").style.display="none";
+ document.getElementById("homePage").style.display="block";
+ onlyFavorites=false;
+ category="Tous";
+ mode="all";
+ document.getElementById("search").value="";
+ document.querySelectorAll(".toolbar button").forEach(b=>b.classList.remove("active"));
+ document.getElementById("allBtn").classList.add("active");
+ buildCategories();
+ render();
+ window.scrollTo(0,0);
+ closeMenu();
+}
+
+function toggleMenu(){
+ const m=document.getElementById("menu");
+ m.style.display=m.style.display==="block"?"none":"block";
+}
+function closeMenu(){
+ document.getElementById("menu").style.display="none";
+}
+
+buildCategories();
+render();
+</script>
+</body>
+</html>
